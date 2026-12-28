@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trading: practice</title>
+<style>
+:root{color-scheme:light;--page:#f5f5f4;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e4e4e2;--s1:#257de0;--s2:#f47230;--up:#006c10;--down:#c42f30;--warn:#fbb315}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#101010;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--s1:#338ced;--s2:#e76624;--up:#0aac23;--down:#eb6263}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+nav{display:flex;gap:8px;margin-bottom:20px}
+nav a{padding:10px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14px}
+nav a[aria-current]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+h1{font-size:16px;font-weight:600;margin:0;color:var(--ink2)}
+h2{font-size:16px;margin:0 0 10px}
+.big{font-size:44px;font-weight:650;line-height:1.15;letter-spacing:-.02em}
+.sub{color:var(--ink2);font-size:14px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.stats+.sub{margin-top:14px}
+.stats b{display:block;font-size:20px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+.note{border-left:4px solid var(--warn)}
+.key{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative;touch-action:pan-y}
+svg{display:block;width:100%;height:220px;overflow:visible}
+svg text{fill:var(--ink2);font-size:12px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--page);padding:6px 9px;border-radius:6px;font-size:13px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{color:var(--ink2);font-weight:500}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.why{white-space:normal;text-align:left;color:var(--ink2);min-width:200px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<nav><a href="../trading-test/" id="n-test">Practice</a><a href="../trading-prod/" id="n-prod">Real money</a></nav>
+<div id="app"></div>
+</main>
+<script type="application/json" id="data">{"slot": "test", "connected": true, "live": true, "equity": 10000.0, "deposits": 10000.0, "pnl": 0.0, "today": 0.0, "invested": 0, "cash": 10000.0, "vs_spy": -77.5, "ai_total": 12.08, "status": "Market closed", "series": [{"d": "2026-11-06", "v": 10000.0, "s": 10000.0}, {"d": "2026-11-09", "v": 10000.0, "s": 10236.59}, {"d": "2026-11-10", "v": 10000.0, "s": 10198.94}, {"d": "2026-11-11", "v": 10000.0, "s": 10333.47}, {"d": "2026-11-12", "v": 10000.0, "s": 10296.9}, {"d": "2026-11-13", "v": 10000.0, "s": 10259.52}, {"d": "2026-11-16", "v": 10000.0, "s": 10063.45}, {"d": "2026-11-17", "v": 10000.0, "s": 9961.25}, {"d": "2026-11-18", "v": 10000.0, "s": 9930.82}, {"d": "2026-11-19", "v": 10000.0, "s": 9735.84}, {"d": "2026-11-20", "v": 10000.0, "s": 9381.5}, {"d": "2026-11-23", "v": 10000.0, "s": 9823.17}, {"d": "2026-11-24", "v": 10000.0, "s": 9775.41}, {"d": "2026-11-25", "v": 10000.0, "s": 9747.17}, {"d": "2026-11-27", "v": 10000.0, "s": 9905.17}, {"d": "2026-11-30", "v": 10000.0, "s": 9967.8}, {"d": "2026-12-01", "v": 10000.0, "s": 10051.17}, {"d": "2026-12-02", "v": 10000.0, "s": 10048.57}, {"d": "2026-12-03", "v": 10000.0, "s": 10052.94}, {"d": "2026-12-04", "v": 10000.0, "s": 9901.9}, {"d": "2026-12-07", "v": 10000.0, "s": 9807.61}, {"d": "2026-12-08", "v": 10000.0, "s": 9851.41}, {"d": "2026-12-09", "v": 10000.0, "s": 9856.73}, {"d": "2026-12-10", "v": 10000.0, "s": 9567.61}, {"d": "2026-12-11", "v": 10000.0, "s": 9592.03}, {"d": "2026-12-14", "v": 10000.0, "s": 9485.06}, {"d": "2026-12-15", "v": 10000.0, "s": 9364.58}, {"d": "2026-12-16", "v": 10000.0, "s": 9467.73}, {"d": "2026-12-17", "v": 10000.0, "s": 9780.32}, {"d": "2026-12-18", "v": 10000.0, "s": 9924.82}, {"d": "2026-12-21", "v": 10000.0, "s": 9980.62}, {"d": "2026-12-22", "v": 10000.0, "s": 9942.69}, {"d": "2026-12-23", "v": 10000.0, "s": 10021.01}, {"d": "2026-12-24", "v": 10000.0, "s": 10100.01}, {"d": "2026-12-28", "v": 10000.0, "s": 10077.5}], "positions": [], "trades": [], "limits": {"position": 1000.0, "deployed": 8000.0, "loss": 27.0, "ai": 1.0}, "updated": "Dec 28, 5:20 PM", "updated_iso": "2026-12-28T17:20:35-06:00"}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),app=document.getElementById('app');
+document.getElementById('n-'+D.slot).setAttribute('aria-current','page');
+const usd=(v,s)=>v==null?'–':(v<0?'−':s&&v>0?'+':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>v==null?'–':(v<0?'−':v>0?'+':'')+Math.abs(v*100).toFixed(2)+'%';
+const cls=v=>v>0.004?'up':v<-0.004?'down':'';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const box=(h,c)=>{const s=el('section',c);if(h)s.append(el('h2','',h));app.append(s);return s};
+function table(host,head,rows){const w=el('div','scroll'),t=el('table'),tr=el('tr');head.forEach(h=>tr.append(el('th','',h)));t.append(tr);
+ rows.forEach(r=>{const q=el('tr');r.forEach(c=>q.append(c&&c.t!==undefined?el('td',c.c,c.t):el('td','',c)));t.append(q)});w.append(t);host.append(w)}
+const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+
+if(!D.connected){
+ app.append(el('h1','','Real money'),el('div','big','Not connected'));
+ const s=box('','note');s.append(el('p','','There is no real-money account linked to the bot, so nothing is invested and there is nothing to show yet.'),
+  el('p','sub','Once a funded Alpaca account is connected, this page will show its value, profit, positions and trades. For now, see Practice.'));
+}else{
+ app.append(el('h1','',D.slot==='prod'?'Real money account value':'Practice account value (not real money)'),el('div','big',usd(D.equity)));
+ const p=el('div',cls(D.pnl));p.textContent=usd(D.pnl,1)+' ('+pct(D.deposits?D.pnl/D.deposits:null)+') overall';app.append(p);
+ app.append(el('div','sub','Updated '+D.updated+' (Mexico City)'+(D.status?'. '+D.status:'')));
+ const age=(Date.now()-Date.parse(D.updated_iso))/36e5;
+ if(age>26||!D.live)box('','note').append(el('p','',!D.live?'The bot was not responding at the last update, so these are the last saved numbers.':'This page has not updated for '+Math.floor(age/24)+' day(s). The Mac may be asleep.'));
+ const s=box(),g=el('div','stats');s.append(g);
+ [['Today',usd(D.today,1),cls(D.today)],['Invested now',usd(D.invested)],['Cash',usd(D.cash)],['Money put in',usd(D.deposits)],['Vs. S&P 500',usd(D.vs_spy,1),cls(D.vs_spy)],['AI cost (estimate)',usd(D.ai_total)]]
+  .forEach(([k,v,c])=>{const d=el('div');d.append(el('span','sub',k),el('b',c||'',v));g.append(d)});
+ s.append(el('div','sub','Profit does not subtract AI cost. “Vs. S&P 500” compares with putting the same money in the SPY fund on the same days.'));
+ if(D.series.length>1)chart(box('Value over time'));
+ const pos=box('What it owns');
+ if(!D.positions.length)pos.append(el('div','sub','Nothing right now. It is all in cash.'));
+ else table(pos,['Stock','Value','Profit','Shares','Bought at','Price'],D.positions.map(x=>[x.symbol,usd(x.value),{t:usd(x.pnl,1),c:cls(x.pnl)},String(x.qty),usd(x.entry),usd(x.price)]));
+ const tr=box('Trades');
+ if(!D.trades.length)tr.append(el('div','sub','It has not bought anything yet.'));
+ else table(tr,['Stock','Opened','Closed','Profit','Bought at','Sold at','Why'],D.trades.map(x=>[x.symbol,x.opened||'–',x.closed||'Open',{t:x.closed?usd(x.pnl,1):'–',c:cls(x.pnl)},usd(x.entry),usd(x.exit),{t:x.why||'–',c:'why'}]));
+ const L=D.limits;if(L){const b=box('Limits');table(b,['Rule','Amount'],[['Most in one stock',usd(L.position)],['Most invested in total',usd(L.deployed)],['Stops buying for the day after losing',usd(L.loss)],['AI spending per day',usd(L.ai)]])}
+}
+function chart(s){
+ const S=D.series,key=el('div','key');[['--s1','Account'],['--s2','Same money in S&P 500']].forEach(([c,n])=>{const k=el('span'),i=el('i');i.style.background='var('+c+')';k.append(i,n);key.append(k)});
+ const plot=el('div','plot'),tip=el('div','tip');tip.hidden=true;s.append(key,plot);plot.append(tip);
+ const NS='http://www.w3.org/2000/svg',H=220,m={l:52,r:8,t:14,b:24};let svg,x,y,cur;
+ const n=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.append(e);return e};
+ function draw(){if(svg)svg.remove();const W=plot.clientWidth;svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','Account value compared with the same money in the S&P 500');plot.prepend(svg);
+  const v=S.flatMap(d=>[d.v,d.s]).filter(q=>q!=null);let lo=Math.min(...v),hi=Math.max(...v);const pad=Math.max((hi-lo)*.12,hi*.005);lo-=pad;hi+=pad;
+  x=i=>m.l+i*(W-m.l-m.r)/(S.length-1);y=q=>m.t+(hi-q)*(H-m.t-m.b)/(hi-lo);
+  for(let k=0;k<4;k++){const q=lo+(hi-lo)*k/3;n('line',{x1:m.l,x2:W-m.r,y1:y(q),y2:y(q),stroke:'var(--line)'});n('text',{x:m.l-8,y:y(q)+4,'text-anchor':'end'},'$'+Math.round(q).toLocaleString('en-US'))}
+  n('text',{x:m.l,y:H-4},day(S[0].d));n('text',{x:W-m.r,y:H-4,'text-anchor':'end'},day(S[S.length-1].d));
+  [['s','--s2'],['v','--s1']].forEach(([f,c])=>{const P=S.map((d,i)=>d[f]==null?null:`${x(i)},${y(d[f])}`).filter(Boolean);n('polyline',{points:P.join(' '),fill:'none',stroke:`var(${c})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'})});
+  cur=n('line',{y1:m.t,y2:H-m.b,stroke:'var(--ink2)',visibility:'hidden'})}
+ draw();new ResizeObserver(draw).observe(plot);
+ plot.addEventListener('pointermove',e=>{const r=plot.getBoundingClientRect(),W=r.width,i=Math.max(0,Math.min(S.length-1,Math.round((e.clientX-r.left-m.l)/((W-m.l-m.r)/(S.length-1))))),d=S[i];
+  cur.setAttribute('x1',x(i));cur.setAttribute('x2',x(i));cur.setAttribute('visibility','visible');tip.hidden=false;tip.textContent=`${day(d.d)}: ${usd(d.v)} · S&P ${usd(d.s)}`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'});
+ plot.addEventListener('pointerleave',()=>{tip.hidden=true;cur.setAttribute('visibility','hidden')});
+ const t=el('details');t.append(el('summary','','Show as a table'));table(t,['Day','Account','S&P 500'],S.slice().reverse().map(d=>[day(d.d),usd(d.v),usd(d.s)]));s.append(t);
+}
+</script></body></html>
