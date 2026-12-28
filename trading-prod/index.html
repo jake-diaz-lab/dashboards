@@ -41,7 +41,7 @@ summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0}
 <nav><a href="../trading-test/" id="n-test">Practice</a><a href="../trading-prod/" id="n-prod">Real money</a></nav>
 <div id="app"></div>
 </main>
-<script type="application/json" id="data">{"slot": "prod", "connected": false, "updated": "Dec 28, 5:23 PM", "updated_iso": "2026-12-28T17:23:27-06:00"}</script>
+<script type="application/json" id="data">{"slot": "prod", "connected": false, "updated": "Dec 28, 5:35 PM", "updated_iso": "2026-12-28T17:35:01-06:00"}</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent),app=document.getElementById('app');
 document.getElementById('n-'+D.slot).setAttribute('aria-current','page');
@@ -59,7 +59,7 @@ if(!D.connected){
  const s=box('','note');s.append(el('p','','There is no real-money account linked to the bot, so nothing is invested and there is nothing to show yet.'),
   el('p','sub','Once a funded Alpaca account is connected, this page will show its value, profit, positions and trades. For now, see Practice.'));
 }else{
- app.append(el('h1','',D.slot==='prod'?'Real money account value':'Practice account value (not real money)'),el('div','big',usd(D.equity)));
+ app.append(el('h1','',D.slot==='prod'?'Real money account value':'Practice with 10,000 pesos (not real money)'),el('div','big',usd(D.equity)));
  const p=el('div',cls(D.pnl));p.textContent=usd(D.pnl,1)+' ('+pct(D.deposits?D.pnl/D.deposits:null)+') overall';app.append(p);
  app.append(el('div','sub','Updated '+D.updated+' (Mexico City)'+(D.status?'. '+D.status:'')));
  const age=(Date.now()-Date.parse(D.updated_iso))/36e5;
