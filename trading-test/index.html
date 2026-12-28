@@ -41,7 +41,7 @@ summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0}
 <nav><a href="../trading-test/" id="n-test">Practice</a><a href="../trading-prod/" id="n-prod">Real money</a></nav>
 <div id="app"></div>
 </main>
-<script type="application/json" id="data">{"slot": "test", "connected": true, "live": true, "equity": 501.05, "deposits": 501.05, "pnl": 0.0, "today": 0.0, "invested": 0, "cash": 501.0499999999993, "vs_spy": null, "ai_total": 0, "status": "Market closed", "series": [], "positions": [], "trades": [], "limits": {"position": 50.0, "deployed": 400.0, "loss": 27.0, "ai": 1.0}, "updated": "Dec 28, 5:35 PM", "updated_iso": "2026-12-28T17:35:01-06:00"}</script>
+<script type="application/json" id="data">{"slot": "test", "connected": true, "live": true, "equity": 501.05, "deposits": 501.05, "pnl": -0.0, "today": 0.0, "invested": 0, "cash": 501.0499999999993, "vs_spy": 0.0, "ai_total": 0, "status": "Market closed", "series": [{"d": "2026-12-28", "v": 501.05, "s": 501.05}], "positions": [], "trades": [], "limits": {"position": 50.0, "deployed": 400.0, "loss": 27.0, "ai": 1.0}, "updated": "Dec 28, 5:54 PM", "updated_iso": "2026-12-28T17:54:01-06:00"}</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent),app=document.getElementById('app');
 document.getElementById('n-'+D.slot).setAttribute('aria-current','page');
